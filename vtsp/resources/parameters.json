@@ -1,0 +1,852 @@
+{
+	"version": 1,
+	"description": "VTS 参数整合表：默认追踪参数、手部参数、控制器参数。",
+	"categories": [
+		{ "id": "face", "label": "默认追踪参数（面部 / 嘴 / 眼 / 眉 / 语音 / 鼠标）" },
+		{ "id": "hand", "label": "手部追踪参数" },
+		{ "id": "controller", "label": "控制器参数" }
+	],
+	"parameters": [
+		{
+			"name": "FacePositionX",
+			"category": "face",
+			"description": "面部水平位置",
+			"min": -15,
+			"max": 15
+		},
+		{
+			"name": "FacePositionY",
+			"category": "face",
+			"description": "面部垂直位置",
+			"min": -15,
+			"max": 15
+		},
+		{
+			"name": "FacePositionZ",
+			"category": "face",
+			"description": "面部离摄像头距离",
+			"min": -10,
+			"max": 10
+		},
+		{
+			"name": "FaceAngleX",
+			"category": "face",
+			"description": "面部右/左回转",
+			"min": -30,
+			"max": 30
+		},
+		{
+			"name": "FaceAngleY",
+			"category": "face",
+			"description": "面部上/下回转",
+			"min": -30,
+			"max": 30
+		},
+		{
+			"name": "FaceAngleZ",
+			"category": "face",
+			"description": "面部倾斜回转",
+			"min": -90,
+			"max": 90
+		},
+		{
+			"name": "MouthSmile",
+			"category": "face",
+			"description": "笑容幅度(嘴角间距离)",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "MouthOpen",
+			"category": "face",
+			"description": "嘴部张开程度",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "Brows",
+			"category": "face",
+			"description": "双眉共同上/下移动",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "TongueOut",
+			"category": "face",
+			"description": "伸出舌头",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "CheekPuff",
+			"category": "face",
+			"description": "检测腮帮鼓起",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "FaceAngry",
+			"category": "face",
+			"description": "检测怒颜（试验性功能，不推荐）",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "BrowLeftY",
+			"category": "face",
+			"description": "左眉上/下移动",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "BrowRightY",
+			"category": "face",
+			"description": "右眉上/下移动",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "EyeOpenLeft",
+			"category": "face",
+			"description": "左眼睁开程度",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "EyeOpenRight",
+			"category": "face",
+			"description": "右眼睁开程度",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "EyeLeftX",
+			"category": "face",
+			"description": "左眼球X轴追踪",
+			"min": -1,
+			"max": 1
+		},
+		{
+			"name": "EyeLeftY",
+			"category": "face",
+			"description": "左眼球Y轴追踪",
+			"min": -1,
+			"max": 1
+		},
+		{
+			"name": "EyeRightX",
+			"category": "face",
+			"description": "右眼球X轴追踪",
+			"min": -1,
+			"max": 1
+		},
+		{
+			"name": "EyeRightY",
+			"category": "face",
+			"description": "右眼球Y轴追踪",
+			"min": -1,
+			"max": 1
+		},
+		{
+			"name": "MousePositionX",
+			"category": "face",
+			"description": "鼠标或手指在设定范围内的X轴位置。 -1 表示处于设定范围的最小值 ， 1 表示处于设定范围的最大值",
+			"min": -1,
+			"max": 1
+		},
+		{
+			"name": "MousePositionY",
+			"category": "face",
+			"description": "鼠标或手指在设定范围内的Y轴位置。 -1 表示处于设定范围的最小值 ， 1 表示处于设定范围的最大值",
+			"min": -1,
+			"max": 1
+		},
+		{
+			"name": "VoiceVolume",
+			"category": "face",
+			"description": "麦克风音量响度",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "VoiceFrequency",
+			"category": "face",
+			"description": "基于检测到的音素",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "VoiceVolumePlusMouthOpen",
+			"category": "face",
+			"description": "MouthOpen + VoiceVolume",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "VoiceFrequencyPlusMouthSmile",
+			"category": "face",
+			"description": "MouthSmile + VoiceFrequency",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "VoiceA",
+			"category": "face",
+			"description": "检测到的音素: A",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "VoiceI",
+			"category": "face",
+			"description": "检测到的音素: I",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "VoiceU",
+			"category": "face",
+			"description": "检测到的音素: U",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "VoiceE",
+			"category": "face",
+			"description": "检测到的音素: E",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "VoiceO",
+			"category": "face",
+			"description": "检测到的音素: O",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "VoiceSilence",
+			"category": "face",
+			"description": "检测到的声音/音素: 静音",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "MouthX",
+			"category": "face",
+			"description": "嘴部X轴位置（嘴巴左/右移动）",
+			"min": 0,
+			"max": 1
+		},
+		{
+			"name": "HandLeftFound",
+			"category": "hand",
+			"subcategory": "特殊",
+			"description": "如果当前能检测到左手，则为 1，否则为 0。",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "HandRightFound",
+			"category": "hand",
+			"subcategory": "特殊",
+			"description": "如果当前能检测到右手，则为 1，否则为 0。",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "BothHandsFound",
+			"category": "hand",
+			"subcategory": "特殊",
+			"description": "如果当前能同时检测到双手，则为 1，否则为 0。",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "HandDistance",
+			"category": "hand",
+			"subcategory": "特殊",
+			"description": "双手之间的距离（如果都能检测到）。",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"name": "HandLeftPositionX",
+			"category": "hand",
+			"subcategory": "手的位置",
+			"description": "到中心的 X 距离（左手）。向外为 10，中间为 0，向内（向右）为 -10。",
+			"min": -10,
+			"max": 10,
+			"range_text": "-10 到 10"
+		},
+		{
+			"name": "HandLeftPositionY",
+			"category": "hand",
+			"subcategory": "手的位置",
+			"description": "到中心的 Y 距离（左手）。上为 10，中为 0，下为 -10。",
+			"min": -10,
+			"max": 10,
+			"range_text": "-10 到 10"
+		},
+		{
+			"name": "HandLeftPositionZ",
+			"category": "hand",
+			"subcategory": "手的位置",
+			"description": "到中心的 Z 距离（左手）。靠近相机的是 10，远离相机的是 -10。",
+			"min": -10,
+			"max": 10,
+			"range_text": "-10 到 10"
+		},
+		{
+			"name": "HandRightPositionX",
+			"category": "hand",
+			"subcategory": "手的位置",
+			"description": "到中心的 X 距离（右手）。向外为 10，中间为 0，向内（向左）为 -10。",
+			"min": -10,
+			"max": 10,
+			"range_text": "-10 到 10"
+		},
+		{
+			"name": "HandRightPositionY",
+			"category": "hand",
+			"subcategory": "手的位置",
+			"description": "到中心的 Y 距离（右手）。上为 10，中为 0，下为 -10。",
+			"min": -10,
+			"max": 10,
+			"range_text": "-10 到 10"
+		},
+		{
+			"name": "HandRightPositionZ",
+			"category": "hand",
+			"subcategory": "手的位置",
+			"description": "到中心的 Z 距离（右手）。靠近相机的是 10，远离相机的是 -10。",
+			"min": -10,
+			"max": 10,
+			"range_text": "-10 到 10"
+		},
+		{
+			"name": "HandLeftAngleX",
+			"category": "hand",
+			"subcategory": "手的角度",
+			"description": "左手左/右旋转。介于 +/- 180 之间。",
+			"min": -180,
+			"max": 180,
+			"range_text": "-180 到 180"
+		},
+		{
+			"name": "HandLeftAngleZ",
+			"category": "hand",
+			"subcategory": "手的角度",
+			"description": "左手向左/向右倾斜。介于 +/- 180 之间。",
+			"min": -180,
+			"max": 180,
+			"range_text": "-180 到 180"
+		},
+		{
+			"name": "HandRightAngleX",
+			"category": "hand",
+			"subcategory": "手的角度",
+			"description": "右手左/右旋转。介于 +/- 180 之间。",
+			"min": -180,
+			"max": 180,
+			"range_text": "-180 到 180"
+		},
+		{
+			"name": "HandRightAngleZ",
+			"category": "hand",
+			"subcategory": "手的角度",
+			"description": "右手向左/向右倾斜。介于 +/- 180 之间。",
+			"min": -180,
+			"max": 180,
+			"range_text": "-180 到 180"
+		},
+		{
+			"name": "HandLeftOpen",
+			"category": "hand",
+			"subcategory": "手指",
+			"description": "左手张开（0 表示手指卷曲，1 表示手指完全伸直）。",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 到 1"
+		},
+		{
+			"name": "HandRightOpen",
+			"category": "hand",
+			"subcategory": "手指",
+			"description": "右手张开（0 表示手指卷曲，1 表示手指完全伸直）。",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 到 1"
+		},
+		{
+			"name": "HandLeftFinger_1_Thumb",
+			"category": "hand",
+			"subcategory": "手指",
+			"description": "左手拇指（0 表示手指卷曲，1 表示手指完全伸直）。",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 到 1"
+		},
+		{
+			"name": "HandLeftFinger_2_Index",
+			"category": "hand",
+			"subcategory": "手指",
+			"description": "左手食指（0 表示手指卷曲，1 表示手指完全伸直）。",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 到 1"
+		},
+		{
+			"name": "HandLeftFinger_3_Middle",
+			"category": "hand",
+			"subcategory": "手指",
+			"description": "左手中指（0 表示手指卷曲，1 表示手指完全伸直）。",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 到 1"
+		},
+		{
+			"name": "HandLeftFinger_4_Ring",
+			"category": "hand",
+			"subcategory": "手指",
+			"description": "左手无名指（0 表示手指卷曲，1 表示手指完全伸直）。",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 到 1"
+		},
+		{
+			"name": "HandLeftFinger_5_Pinky",
+			"category": "hand",
+			"subcategory": "手指",
+			"description": "左手小指（0 表示手指卷曲，1 表示手指完全伸直）。",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 到 1"
+		},
+		{
+			"name": "HandRightFinger_1_Thumb",
+			"category": "hand",
+			"subcategory": "手指",
+			"description": "右手拇指（0 表示手指卷曲，1 表示手指完全伸直）。",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 到 1"
+		},
+		{
+			"name": "HandRightFinger_2_Index",
+			"category": "hand",
+			"subcategory": "手指",
+			"description": "右手食指（0 表示手指卷曲，1 表示手指完全伸直）。",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 到 1"
+		},
+		{
+			"name": "HandRightFinger_3_Middle",
+			"category": "hand",
+			"subcategory": "手指",
+			"description": "右手中指（0 表示手指卷曲，1 表示手指完全伸直）。",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 到 1"
+		},
+		{
+			"name": "HandRightFinger_4_Ring",
+			"category": "hand",
+			"subcategory": "手指",
+			"description": "右手无名指（0 表示手指卷曲，1 表示手指完全伸直）。",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 到 1"
+		},
+		{
+			"name": "HandRightFinger_5_Pinky",
+			"category": "hand",
+			"subcategory": "手指",
+			"description": "右手小指（0 表示手指卷曲，1 表示手指完全伸直）。",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 到 1"
+		},
+		{
+			"name": "ControllerStickLeftX",
+			"category": "controller",
+			"subcategory": "摇杆",
+			"description": "左摇杆水平（左 = -1，右 = 1）",
+			"min": -1,
+			"max": 1,
+			"range_text": "-1 到 1"
+		},
+		{
+			"name": "ControllerStickLeftY",
+			"category": "controller",
+			"subcategory": "摇杆",
+			"description": "左摇杆垂直（下 = -1，上 = 1）",
+			"min": -1,
+			"max": 1,
+			"range_text": "-1 到 1"
+		},
+		{
+			"name": "ControllerStickRightX",
+			"category": "controller",
+			"subcategory": "摇杆",
+			"description": "右摇杆水平",
+			"min": -1,
+			"max": 1,
+			"range_text": "-1 到 1"
+		},
+		{
+			"name": "ControllerStickRightY",
+			"category": "controller",
+			"subcategory": "摇杆",
+			"description": "右摇杆垂直",
+			"min": -1,
+			"max": 1,
+			"range_text": "-1 到 1"
+		},
+		{
+			"name": "ControllerStickPressLeft",
+			"category": "controller",
+			"subcategory": "摇杆",
+			"description": "左摇杆按下（L3）",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "ControllerStickPressRight",
+			"category": "controller",
+			"subcategory": "摇杆",
+			"description": "右摇杆按下（R3）",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "ControllerDPadX",
+			"category": "controller",
+			"subcategory": "方向键",
+			"description": "方向键水平（左 = -1，右 = 1）",
+			"min": -1,
+			"max": 1,
+			"range_text": "-1, 0, 或 1",
+			"allowed_values": [-1, 0, 1]
+		},
+		{
+			"name": "ControllerDPadY",
+			"category": "controller",
+			"subcategory": "方向键",
+			"description": "方向键垂直（下 = -1，上 = 1）",
+			"min": -1,
+			"max": 1,
+			"range_text": "-1, 0, 或 1",
+			"allowed_values": [-1, 0, 1]
+		},
+		{
+			"name": "ControllerTriangle",
+			"category": "controller",
+			"subcategory": "面部按钮",
+			"description": "Triangle / Y 按钮",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "ControllerCross",
+			"category": "controller",
+			"subcategory": "面部按钮",
+			"description": "Cross / A 按钮",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "ControllerSquare",
+			"category": "controller",
+			"subcategory": "面部按钮",
+			"description": "Square / X 按钮",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "ControllerCircle",
+			"category": "controller",
+			"subcategory": "面部按钮",
+			"description": "Circle / B 按钮",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "ControllerShoulderLeft",
+			"category": "controller",
+			"subcategory": "肩键",
+			"description": "左肩键 / L1 / LB",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "ControllerShoulderRight",
+			"category": "controller",
+			"subcategory": "肩键",
+			"description": "右肩键 / R1 / RB",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "ControllerTriggerLeft",
+			"category": "controller",
+			"subcategory": "扳机键",
+			"description": "左扳机（模拟量）",
+			"min": 0,
+			"max": 1,
+			"range_text": "0.0 到 1.0"
+		},
+		{
+			"name": "ControllerTriggerRight",
+			"category": "controller",
+			"subcategory": "扳机键",
+			"description": "右扳机（模拟量）",
+			"min": 0,
+			"max": 1,
+			"range_text": "0.0 到 1.0"
+		},
+		{
+			"name": "ControllerOptionLeft",
+			"category": "controller",
+			"subcategory": "功能按钮",
+			"description": "Select / Share 按钮",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "ControllerOptionRight",
+			"category": "controller",
+			"subcategory": "功能按钮",
+			"description": "Start / Options 按钮",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "ControllerHome",
+			"category": "controller",
+			"subcategory": "功能按钮",
+			"description": "Home / PS 按钮",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "ControllerTouchPadPress",
+			"category": "controller",
+			"subcategory": "功能按钮",
+			"description": "触控板按下",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "ControllerButtonsAnyLeft",
+			"category": "controller",
+			"subcategory": "特殊/聚合值",
+			"description": "任意左侧按钮按下时为 1",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "ControllerButtonsAnyRight",
+			"category": "controller",
+			"subcategory": "特殊/聚合值",
+			"description": "任意右侧按钮按下时为 1",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "ControllerButtonCountLeft",
+			"category": "controller",
+			"subcategory": "特殊/聚合值",
+			"description": "当前按下的左侧按钮数量",
+			"min": 0,
+			"max": 4,
+			"range_text": "整数 0+"
+		},
+		{
+			"name": "ControllerButtonCountRight",
+			"category": "controller",
+			"subcategory": "特殊/聚合值",
+			"description": "当前按下的右侧按钮数量",
+			"min": 0,
+			"max": 4,
+			"range_text": "整数 0+"
+		},
+		{
+			"name": "ControllerLean",
+			"category": "controller",
+			"subcategory": "特殊/聚合值",
+			"description": "计算得出的“倾斜/轻推”值，基于哪一侧按钮被按下及摇杆位置",
+			"min": -1,
+			"max": 1,
+			"range_text": "-1 到 1"
+		},
+		{
+			"name": "ControllerThumbPosLeft",
+			"category": "controller",
+			"subcategory": "手指位置",
+			"description": "左拇指：0 = 按钮区，1 = 摇杆，2 = 功能键，3 = 触控板",
+			"min": 0,
+			"max": 3,
+			"range_text": "0–3",
+			"allowed_values": [0, 1, 2, 3]
+		},
+		{
+			"name": "ControllerThumbPosRight",
+			"category": "controller",
+			"subcategory": "手指位置",
+			"description": "右拇指位置（映射相同）",
+			"min": 0,
+			"max": 3,
+			"range_text": "0–3",
+			"allowed_values": [0, 1, 2, 3]
+		},
+		{
+			"name": "ControllerFingerPosLeft",
+			"category": "controller",
+			"subcategory": "手指位置",
+			"description": "左食指：0 = 肩键，1 = 扳机，2 = 两者都按",
+			"min": 0,
+			"max": 2,
+			"range_text": "0–2",
+			"allowed_values": [0, 1, 2]
+		},
+		{
+			"name": "ControllerFingerPosRight",
+			"category": "controller",
+			"subcategory": "手指位置",
+			"description": "右食指位置（映射相同）",
+			"min": 0,
+			"max": 2,
+			"range_text": "0–2",
+			"allowed_values": [0, 1, 2]
+		},
+		{
+			"name": "ControllerTouchPadTouchCount",
+			"category": "controller",
+			"subcategory": "DS4/DualSense 扩展",
+			"description": "当前触控板上的手指数量（仅在连接 DualShock 4 或 DualSense 时可用）",
+			"min": 0,
+			"max": 2,
+			"range_text": "0–2",
+			"allowed_values": [0, 1, 2]
+		},
+		{
+			"name": "ControllerTouchPadFingerLeftActive",
+			"category": "controller",
+			"subcategory": "DS4/DualSense 扩展",
+			"description": "左侧/第一根手指是否在触控板上（仅在连接 DualShock 4 或 DualSense 时可用）",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "ControllerTouchPadFingerRightActive",
+			"category": "controller",
+			"subcategory": "DS4/DualSense 扩展",
+			"description": "右侧/第二根手指是否在触控板上（仅在连接 DualShock 4 或 DualSense 时可用）",
+			"min": 0,
+			"max": 1,
+			"range_text": "0 或 1",
+			"allowed_values": [0, 1]
+		},
+		{
+			"name": "ControllerTouchPadFingerLeftX",
+			"category": "controller",
+			"subcategory": "DS4/DualSense 扩展",
+			"description": "左手指在触控板上的 X 位置（仅在连接 DualShock 4 或 DualSense 时可用）",
+			"min": 0,
+			"max": 1,
+			"range_text": "0.0 到 1.0"
+		},
+		{
+			"name": "ControllerTouchPadFingerLeftY",
+			"category": "controller",
+			"subcategory": "DS4/DualSense 扩展",
+			"description": "左手指在触控板上的 Y 位置（仅在连接 DualShock 4 或 DualSense 时可用）",
+			"min": 0,
+			"max": 1,
+			"range_text": "0.0 到 1.0"
+		},
+		{
+			"name": "ControllerTouchPadFingerRightX",
+			"category": "controller",
+			"subcategory": "DS4/DualSense 扩展",
+			"description": "右手指在触控板上的 X 位置（仅在连接 DualShock 4 或 DualSense 时可用）",
+			"min": 0,
+			"max": 1,
+			"range_text": "0.0 到 1.0"
+		},
+		{
+			"name": "ControllerTouchPadFingerRightY",
+			"category": "controller",
+			"subcategory": "DS4/DualSense 扩展",
+			"description": "右手指在触控板上的 Y 位置（仅在连接 DualShock 4 或 DualSense 时可用）",
+			"min": 0,
+			"max": 1,
+			"range_text": "0.0 到 1.0"
+		},
+		{
+			"name": "ControllerOrientationX",
+			"category": "controller",
+			"subcategory": "DS4/DualSense 扩展",
+			"description": "控制器方向 X（欧拉角，偏航；仅在连接 DualShock 4 或 DualSense 时可用）",
+			"min": -60,
+			"max": 60,
+			"range_text": "-60.0 到 60.0"
+		},
+		{
+			"name": "ControllerOrientationY",
+			"category": "controller",
+			"subcategory": "DS4/DualSense 扩展",
+			"description": "控制器方向 Y（欧拉角，俯仰；仅在连接 DualShock 4 或 DualSense 时可用）",
+			"min": -60,
+			"max": 60,
+			"range_text": "-60.0 到 60.0"
+		},
+		{
+			"name": "ControllerOrientationZ",
+			"category": "controller",
+			"subcategory": "DS4/DualSense 扩展",
+			"description": "控制器方向 Z（欧拉角，滚转；仅在连接 DualShock 4 或 DualSense 时可用）",
+			"min": -60,
+			"max": 60,
+			"range_text": "-60.0 到 60.0"
+		}
+	]
+}

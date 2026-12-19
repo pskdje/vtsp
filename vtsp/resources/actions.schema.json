@@ -1,0 +1,382 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"$id": "https://pskdje.github.io/assets/symbol/JSON_Schema/VTSP/actions.schema.json",
+	"title": "VTS 插件行动编排数据",
+	"description": "行动编排数据文件的结构。插件可同时加载多个此结构的文件，按 action.id 合并，id 冲突时后加载者覆盖（具体合并策略由实施时定义）。",
+	"type": "object",
+	"additionalProperties": false,
+	"required": ["version", "actions"],
+	"properties": {
+		"$schema": {
+			"type": "string",
+			"description": "可选的 Schema 引用，如 \"./actions.schema.json\"。"
+		},
+		"version": {
+			"type": "integer",
+			"const": 1,
+			"title": "数据结构版本",
+			"description": "当前仅支持 1，后续版本新增字段不破坏旧数据。"
+		},
+		"actions": {
+			"type": "array",
+			"title": "行动列表",
+			"items": { "$ref": "#/definitions/action" }
+		}
+	},
+	"definitions": {
+		"action": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["id", "tracks"],
+			"properties": {
+				"id": {
+					"type": "string",
+					"minLength": 1,
+					"title": "行动标识",
+					"description": "作为执行行动与多文件合并的键。"
+				},
+				"name": {
+					"type": "string",
+					"title": "行动显示名"
+				},
+				"description": {
+					"type": "string",
+					"title": "行动说明",
+					"description": "供 AI/用户了解用途。"
+				},
+				"end": {
+					"enum": ["release", "hold"],
+					"default": "release",
+					"title": "结束行为",
+					"description": "release=释放该行动涉及的所有参数（停止重发，VTS 自动恢复）；hold=保持各参数最后值。"
+				},
+				"loop": {
+					"oneOf": [
+						{ "type": "boolean" },
+						{ "type": "integer", "minimum": 1 }
+					],
+					"default": false,
+					"title": "循环",
+					"description": "false=不循环；true=无限循环；正整数=循环次数。循环时 t 对行动时长取模，循环结束后仍按 end 处理。"
+				},
+				"duration": {
+					"type": "number",
+					"exclusiveMinimum": 0,
+					"title": "行动时长",
+					"description": "可选，显式指定；缺省为各轨道最后关键帧 t 的最大值。"
+				},
+				"tracks": {
+					"type": "array",
+					"minItems": 1,
+					"title": "参数轨道",
+					"items": { "$ref": "#/definitions/track" }
+				},
+				"after": {
+					"type": "array",
+					"title": "结束后的后续调用",
+					"description": "可选。行动结束后依次调用其他行动/表情/动画；目标名称去掉扩展名后严格匹配，未匹配告警跳过。",
+					"items": { "$ref": "#/definitions/after_call" }
+				},
+				"easing": { "$ref": "#/definitions/easing" }
+			}
+		},
+		"track": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["param", "keys"],
+			"properties": {
+				"param": {
+					"type": "string",
+					"minLength": 1,
+					"title": "追踪参数名"
+				},
+				"weight": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1,
+					"title": "轨道权重",
+					"description": "可选；表示与面部追踪的混合比例，缺省 1.0。"
+				},
+				"end": {
+					"enum": ["release", "hold"],
+					"title": "结束行为",
+					"description": "可选；覆盖行动级 end，仅作用于本轨道（扩展点）。"
+				},
+				"easing": { "$ref": "#/definitions/easing" },
+				"keys": {
+					"type": "array",
+					"minItems": 1,
+					"title": "关键帧列表",
+					"items": { "$ref": "#/definitions/key" }
+				}
+			}
+		},
+		"key": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["t", "value"],
+			"properties": {
+				"t": {
+					"type": "number",
+					"minimum": 0,
+					"title": "时间（秒）",
+					"description": "相对行动开始的秒数，从 0 起。同一轨道内应递增（实施时校验）。"
+				},
+				"value": {
+					"oneOf": [
+						{
+							"type": "number",
+							"minimum": -1000000,
+							"maximum": 1000000,
+							"description": "固定目标值。相邻关键帧之间按本关键帧 easing 过渡；easing 缺省继承轨道/行动级，均缺省时到对应时间节点直接发送目标值；t 之前取首关键帧值。"
+						},
+						{ "$ref": "#/definitions/generator" }
+					],
+					"title": "参数目标值",
+					"description": "可为固定数值或生成器对象。生成器在行动每次执行时采样一次，采样后按固定值参与插值；循环（loop）期间不重采样。"
+				},
+				"weight": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1,
+					"title": "关键帧权重",
+					"description": "可选；随关键帧插值，缺省继承轨道默认，再缺省 1.0。"
+				},
+				"easing": { "$ref": "#/definitions/easing" }
+			}
+		},
+		"easing": {
+			"oneOf": [
+				{
+					"type": "string",
+					"enum": ["linear", "ease_in", "ease_out", "ease_in_out", "sine"],
+					"description": "无参数内置过渡简写；带参数过渡用对象形式。"
+				},
+				{ "$ref": "#/definitions/transition" }
+			],
+			"title": "过渡缓动",
+			"description": "可选。本层关键帧段的缺省过渡方式：字符串=无参数内置过渡简写；对象=带参数的过渡器。缺省=到对应时间节点后直接发送目标值；未知值回退 linear；范围广的层级（行动→轨道→关键帧）可被更窄层级覆盖。"
+		},
+		"transition": {
+			"type": "object",
+			"required": ["type"],
+			"title": "参数过渡器",
+			"description": "带参数的关键帧段过渡器。type 标识过渡方式；内置过渡器由本 Schema 校验参数，扩展过渡器由注册方自行校验维护。",
+			"properties": {
+				"type": {
+					"type": "string",
+					"minLength": 1,
+					"title": "过渡器类型",
+					"description": "内置过渡器类型由各自对象参数定义说明；扩展过渡器由注册方自行校验维护。"
+				},
+				"power": {
+					"type": "array",
+					"items": { "type": "number" },
+					"title": "额外参数",
+					"description": "可选；传给过渡器的额外参数数组，数量不限，缺省由过渡器决定；各内置过渡的取用见类型说明。"
+				}
+			},
+			"allOf": [
+				{
+					"if": {
+						"properties": { "type": { "const": "linear" } },
+						"required": ["type"]
+					},
+					"then": {
+						"properties": {
+							"type": { "description": "线性过渡：y = r，匀速。" }
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": { "type": { "const": "ease_in" } },
+						"required": ["type"]
+					},
+					"then": {
+						"properties": {
+							"type": { "description": "慢进快出：y = r^p（p 取 power 首元素，缺省 2），开始慢、结尾快。" }
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": { "type": { "const": "ease_out" } },
+						"required": ["type"]
+					},
+					"then": {
+						"properties": {
+							"type": { "description": "快进慢出：y = 1-(1-r)^p（p 取 power 首元素，缺省 2），开始快、结尾慢。" }
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": { "type": { "const": "ease_in_out" } },
+						"required": ["type"]
+					},
+					"then": {
+						"properties": {
+							"type": { "description": "两头慢中间快：r<0.5 ? ½(2r)^p1 : 1-½(2-2r)^p2（p1、p2 取 power 第 1、2 元素，缺省 2）。" }
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": { "type": { "const": "sine" } },
+						"required": ["type"]
+					},
+					"then": {
+						"properties": {
+							"type": { "description": "三角函数过渡：y = (1-cos(πr))/2，正弦缓入缓出。" }
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": { "type": { "const": "bezier" } },
+						"required": ["type"]
+					},
+					"then": {
+						"required": ["points"],
+						"properties": {
+							"type": { "description": "贝塞尔曲线过渡：三次贝塞尔，P0=(0,0)、P3=(1,1)，控制点 points。" },
+							"points": {
+								"type": "array",
+								"minItems": 2,
+								"maxItems": 2,
+								"items": {
+									"type": "array",
+									"minItems": 2,
+									"maxItems": 2,
+									"items": { "type": "number" },
+									"title": "控制点",
+									"description": "[x, y]；x 应在 [0,1]（越界时实现按边界钳制），y 可越界。"
+								},
+								"title": "贝塞尔控制点",
+								"description": "三次贝塞尔的两个控制点，如 [[0.42, 0], [1, 1]]。"
+							}
+						}
+					}
+				}
+			]
+		},
+		"after_call": {
+			"type": "object",
+			"additionalProperties": false,
+			"oneOf": [
+				{ "required": ["action"] },
+				{ "required": ["expression"] },
+				{ "required": ["animation"] }
+			],
+			"properties": {
+				"action": {
+					"type": "string",
+					"minLength": 1,
+					"title": "其他行动 id",
+					"description": "行动结束后调用的其他行动标识。"
+				},
+				"expression": {
+					"type": "string",
+					"minLength": 1,
+					"title": "表情名",
+					"description": "表情名，去掉 .exp3.json/.exp.json 扩展名后严格匹配。"
+				},
+				"animation": {
+					"type": "string",
+					"minLength": 1,
+					"title": "动画名",
+					"description": "动画名，去掉 .motion3.json/.motion.json 扩展名后严格匹配。"
+				}
+			}
+		},
+		"generator": {
+			"type": "object",
+			"required": ["generator"],
+			"properties": {
+				"generator": {
+					"type": "string",
+					"minLength": 1,
+					"title": "值生成器类型",
+					"description": "标识值的生成方式。内置生成器由本 Schema 校验参数，扩展生成器由注册方自行校验维护。"
+				}
+			},
+			"allOf": [
+				{
+					"if": {
+						"properties": { "generator": { "const": "uniform" } },
+						"required": ["generator"]
+					},
+					"then": {
+						"required": ["min", "max"],
+						"properties": {
+							"generator": { "description": "完全随机：在 [min, max] 内均匀取值。" },
+							"min": { "type": "number", "minimum": -1000000, "maximum": 1000000, "description": "下限。" },
+							"max": { "type": "number", "minimum": -1000000, "maximum": 1000000, "description": "上限。" }
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": { "generator": { "const": "triangular" } },
+						"required": ["generator"]
+					},
+					"then": {
+						"required": ["min", "max"],
+						"properties": {
+							"generator": { "description": "加权随机（三角分布）：取值偏向 mode 附近，mode 缺省为 (min+max)/2。" },
+							"min": { "type": "number", "minimum": -1000000, "maximum": 1000000, "description": "下限。" },
+							"max": { "type": "number", "minimum": -1000000, "maximum": 1000000, "description": "上限。" },
+							"mode": {
+								"type": "number",
+								"minimum": -1000000,
+								"maximum": 1000000,
+								"title": "峰值",
+								"description": "缺省为 (min+max)/2。"
+							}
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": { "generator": { "const": "binary" } },
+						"required": ["generator"]
+					},
+					"then": {
+						"required": ["min", "max"],
+						"properties": {
+							"generator": { "description": "随机开关：随机取 min 或 max。" },
+							"min": { "type": "number", "minimum": -1000000, "maximum": 1000000, "description": "取值之一。" },
+							"max": { "type": "number", "minimum": -1000000, "maximum": 1000000, "description": "取值之一。" }
+						}
+					}
+				},
+				{
+					"if": {
+						"properties": { "generator": { "const": "normal" } },
+						"required": ["generator"]
+					},
+					"then": {
+						"required": ["mean", "std"],
+						"properties": {
+							"generator": { "description": "随机正态分布：以 mean 为中心、std 为标准差采样，min/max 可选用于截断。" },
+							"mean": {
+								"type": "number",
+								"minimum": -1000000,
+								"maximum": 1000000,
+								"title": "均值"
+							},
+							"std": {
+								"type": "number",
+								"exclusiveMinimum": 0,
+								"title": "标准差"
+							},
+							"min": { "type": "number", "minimum": -1000000, "maximum": 1000000, "description": "可选；采样下限（截断）。" },
+							"max": { "type": "number", "minimum": -1000000, "maximum": 1000000, "description": "可选；采样上限（截断）。" }
+						}
+					}
+				}
+			]
+		}
+	}
+}

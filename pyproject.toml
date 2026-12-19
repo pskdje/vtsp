@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vtsp"
+version = "0.1.0"
+description = "VTube Studio 插件（coovts + zeromcp）：控制 Live2D 模型行动，并提供 MCP 服务端供 AI 控制"
+readme = "README.md"
+requires-python = ">=3.14"
+license = "GPL-3.0-or-later"
+authors = [
+    { name = "pskdje" },
+]
+keywords = ["vts", "live2d", "mcp", "vtuber", "plugin"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "coovts>=0.1.0",
+    "websockets>=17.1",
+    "pydantic>=2.13.5",
+    "zeromcp>=1.10.3",
+]
+
+[project.scripts]
+vtsp = "vtsp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vtsp*"]
+
+[tool.setuptools.package-data]
+"vtsp.resources" = ["*.json"]

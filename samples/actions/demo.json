@@ -1,0 +1,49 @@
+{
+	"$schema": "./actions.schema.json",
+	"version": 1,
+	"description": "演示行动编排数据",
+	"actions": [
+		{
+			"id": "demo_smile",
+			"name": "演示微笑",
+			"description": "嘴角微笑幅度往复两次，结束后调用演示随机参数行动",
+			"end": "release",
+			"loop": 2,
+			"duration": 4,
+			"tracks": [
+				{
+					"param": "MouthSmile",
+					"weight": 0.8,
+					"easing": "linear",
+					"keys": [
+						{ "t": 0, "value": 0 },
+						{ "t": 1, "value": 0.6 },
+						{ "t": 2, "value": 0.1 },
+						{ "t": 3, "value": 0.5 },
+						{ "t": 4, "value": 0 }
+					]
+				}
+			],
+			"after": [
+				{ "action": "demo_random" }
+			]
+		},
+		{
+			"id": "demo_random",
+			"name": "演示随机参数",
+			"description": "uniform 生成器采样示例",
+			"end": "release",
+			"tracks": [
+				{
+					"param": "FaceAngleZ",
+					"easing": "linear",
+					"keys": [
+						{ "t": 0, "value": 0 },
+						{ "t": 1, "value": { "generator": "uniform", "min": -30, "max": 30 } },
+						{ "t": 2, "value": 0 }
+					]
+				}
+			]
+		}
+	]
+}
