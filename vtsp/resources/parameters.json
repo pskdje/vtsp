@@ -235,7 +235,7 @@
 			"name": "MouthX",
 			"category": "face",
 			"description": "嘴部X轴位置（嘴巴左/右移动）",
-			"min": 0,
+			"min": -1,
 			"max": 1
 		},
 		{

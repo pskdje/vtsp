@@ -271,9 +271,10 @@ class PluginCore:
 
     def _save_token(self, token: str) -> None:
         """回写认证 token 到配置文件（明文，不回显日志）。"""
-        self.config.token = token
+        persist = self.config.persist()
+        persist.token = token
         try:
-            self.config.save(self.config_path)
+            persist.save(self.config_path)
         except OSError as exc:
             get_logger().exception("认证 token 回写失败: %s", exc)
             return

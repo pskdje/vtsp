@@ -9,7 +9,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-from vtsp.config import Config
+from vtsp.config import Config, McpConfig, VtsConfig
 
 
 def _writable(root: Path) -> bool:
@@ -127,6 +127,50 @@ class ConfigTest(unittest.TestCase):
         """to_dict 中 log 字段位于 interpreters 之后。"""
         keys = list(Config().to_dict())
         self.assertLess(keys.index("interpreters"), keys.index("log"))
+
+    def test_overlay_persist_view(self) -> None:
+        """overlay 生成运行视图且持久基线指向原对象。"""
+        base = Config()
+        view = base.overlay({"vts": VtsConfig(host="h", port=9000), "ui": "tk"})
+        self.assertEqual(view.vts.host, "h")
+        self.assertEqual(view.ui, "tk")
+        self.assertEqual(base.vts.host, "localhost")
+        self.assertEqual(base.ui, "log")
+        self.assertIs(view.persist(), base)
+        self.assertIs(base.persist(), base)
+
+    def test_save_ignores_cli_overrides(self) -> None:
+        """新建文件场景：运行视图保存不把 CLI 覆盖写入文件。"""
+        with _temp_file("config") as path:
+            base = Config.load(path)
+            view = base.overlay(
+                {
+                    "vts": VtsConfig(host="localhost", port=9000),
+                    "mcp": McpConfig(host="127.0.0.1", port=8123),
+                }
+            )
+            view.persist().token = "abc"
+            view.persist().save(path)
+            loaded = Config.load(path)
+            self.assertEqual(loaded.token, "abc")
+            self.assertEqual(loaded.vts.port, 8001)
+            self.assertEqual(loaded.mcp.port, 0)
+
+    def test_save_keeps_existing_file_values(self) -> None:
+        """已有文件场景：CLI 覆盖不覆盖文件原值。"""
+        with _temp_file("config") as path:
+            path.write_text(
+                json.dumps({"vts": {"host": "localhost", "port": 8001}}),
+                encoding="utf-8",
+            )
+            base = Config.load(path)
+            view = base.overlay({"vts": VtsConfig(host="127.0.0.1", port=9000)})
+            view.persist().token = "xyz"
+            view.persist().save(path)
+            loaded = Config.load(path)
+            self.assertEqual(loaded.token, "xyz")
+            self.assertEqual(loaded.vts.host, "localhost")
+            self.assertEqual(loaded.vts.port, 8001)
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from . import __version__, ui
-from .config import DEFAULT_CONFIG_PATH, Config
+from .config import DEFAULT_CONFIG_PATH, Config, McpConfig, VtsConfig
 from .core import PluginCore
 from .logging_util import get_logger, setup
 from .terminal import is_terminal
@@ -92,38 +92,46 @@ def main(argv: list[str] | None = None) -> int:
     config_path = Path(args.config) if args.config else DEFAULT_CONFIG_PATH
     config_created = not config_path.exists()
     try:
-        cfg = Config.load(config_path)
+        base = Config.load(config_path)
     except ValueError as exc:
         logger.exception("配置加载失败")
         print(f"配置加载失败: {exc}", file=sys.stderr)
         return 2
-    # CLI 覆盖（优先级：默认 < config < CLI）
-    if args.vts_host is not None:
-        cfg.vts.host = args.vts_host
-    if args.vts_port is not None:
-        cfg.vts.port = args.vts_port
-    if args.mcp_port is not None:
-        cfg.mcp.port = args.mcp_port
-    if args.mcp_host is not None:
-        cfg.mcp.host = args.mcp_host
+    # CLI 覆盖（优先级：默认 < config < CLI；CLI 值只属运行视图，不入持久层）
+    updates: dict[str, object] = {}
+    if args.vts_host is not None or args.vts_port is not None:
+        vts = VtsConfig(host=base.vts.host, port=base.vts.port)
+        if args.vts_host is not None:
+            vts.host = args.vts_host
+        if args.vts_port is not None:
+            vts.port = args.vts_port
+        updates["vts"] = vts
+    if args.mcp_port is not None or args.mcp_host is not None:
+        mcp = McpConfig(host=base.mcp.host, port=base.mcp.port)
+        if args.mcp_port is not None:
+            mcp.port = args.mcp_port
+        if args.mcp_host is not None:
+            mcp.host = args.mcp_host
+        updates["mcp"] = mcp
     if args.actions is not None:
-        cfg.actions = list(args.actions)
+        updates["actions"] = list(args.actions)
     if args.script is not None:
-        cfg.scripts = list(args.script)
+        updates["scripts"] = list(args.script)
     if args.plugin is not None:
-        cfg.plugins = list(args.plugin)
+        updates["plugins"] = list(args.plugin)
     if args.ui is not None:
-        cfg.ui = args.ui
+        updates["ui"] = args.ui
     if args.ui_log_level is not None:
-        cfg.ui_log_level = args.ui_log_level
+        updates["ui_log_level"] = args.ui_log_level
     if args.resend_interval is not None:
-        cfg.resend_interval = args.resend_interval
+        updates["resend_interval"] = args.resend_interval
     if args.force_subprocess:
-        cfg.force_subprocess = True
+        updates["force_subprocess"] = True
     if args.deny_request_shutdown:
-        cfg.allow_request_shutdown = False
+        updates["allow_request_shutdown"] = False
     if args.log is not None:
-        cfg.log = args.log
+        updates["log"] = args.log
+    cfg = base.overlay(updates)
     # 日志装配
     try:
         gui_mode = cfg.ui == "gui" and is_terminal(sys.stdout)

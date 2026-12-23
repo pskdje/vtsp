@@ -4,6 +4,7 @@ config.json 默认位于进程工作目录，文件不存在则新建默认配�
 可用 -c 指定其他路径。优先级：默认 < config < CLI。
 """
 
+import copy
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -52,6 +53,21 @@ class Config:
     ui_log_level: str = "info"
     force_subprocess: bool = False
     allow_request_shutdown: bool = True
+
+    _persist: "Config | None" = field(default=None, init=False, repr=False, compare=False)
+    """持久基线（运行视图指向的持久层；自身为 None）。"""
+
+    def overlay(self, updates: dict[str, object]) -> Config:
+        """返回运行视图：浅拷贝自身并将 updates 键覆盖到副本，持久基线指向自身。"""
+        view = copy.copy(self)
+        view._persist = self
+        for key, value in updates.items():
+            setattr(view, key, value)
+        return view
+
+    def persist(self) -> Config:
+        """返回持久层对象（_persist 为空时返回自身）。"""
+        return self._persist or self
 
     def to_dict(self) -> dict[str, object]:
         """转换为字典。"""
